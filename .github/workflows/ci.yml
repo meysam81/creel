@@ -12,7 +12,13 @@ on:
 
 # A new push to a PR replaces its running checks; main keeps every run (release-please reads it).
 concurrency:
-  group: ci-${{ github.ref }}
+  # A release push (release-please's PR merging) runs in a group of its own:
+  # its publish job can wait days for an approval, and later pushes to main
+  # must not queue behind it. A block scalar, because a plain one cannot hold
+  # ": " (an escape would reach the expression as a literal backslash and
+  # never match).
+  group: >-
+    ci-${{ github.ref }}${{ github.event_name == 'push' && startsWith(github.event.head_commit.message, 'chore(main): release') && format('-release-{0}', github.sha) || '' }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 # Deny by default; each job asks for what it needs.
@@ -211,6 +217,9 @@ jobs:
       tag: ${{ needs.release-please.outputs.tag_name }}
       chrome-extension-id: ${{ vars.CHROME_EXTENSION_ID }}
       chrome-publisher-id: ${{ vars.CHROME_PUBLISHER_ID }}
+      # Named here, not left to the shared workflow's default: a renamed
+      # default would create a new, unprotected environment.
+      environment: chrome-web-store
     secrets:
       GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
       GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
@@ -239,10 +248,11 @@ jobs:
           (cd store-images && zip -r ../creel-store-images.zip .)
           gh release upload "$TAG_NAME" creel-store-images.zip --clobber --repo "$GITHUB_REPOSITORY"
 
-  # Every pull request, Renovate's bumps included, runs the
-  # pinned workflow on its own build in dry-run: packaging only, no
-  # environment, no secrets, no store call. contents: write is the called
-  # job's fixed ceiling; a dry run writes nothing.
+  # Every pull request, Renovate's bumps included, runs the pinned workflow on
+  # its own build in dry-run: it checks the call, the artifact download and the
+  # zip. No key, so no CRX signing (extension-publish's own CI signs at every
+  # commit); no environment, no secrets, no store call. contents: write is the
+  # called job's fixed ceiling; a dry run writes nothing.
   publish-check:
     if: github.event_name == 'pull_request'
     needs: build
