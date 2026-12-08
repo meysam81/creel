@@ -83,11 +83,12 @@ contact@developer-friendly.blog.
 
 `.github/workflows/ci.yml` checks every PR and push (lint, types, unit tests,
 build, Playwright e2e, PR title) and ends in one **required checks** status.
-release-please opens the release PR and attaches `creel.zip` to each release once `CHROME_EXTENSION_ID` is set. It
-never publishes. To send a release to the Chrome Web Store, run the **publish**
-workflow by hand with the release tag; tick `submit` only to submit it for
-review (the environment `chrome-web-store` can require a reviewer). It needs the
-variables `CHROME_PUBLISHER_ID` and `CHROME_EXTENSION_ID` and the secrets
+release-please opens the release PR. Each release then goes through the shared
+[`meysam81/extension-publish`](https://github.com/meysam81/extension-publish)
+workflow: once a reviewer approves the `chrome-web-store` environment, it
+attaches `creel.zip` to the release, uploads it to the Chrome Web Store and
+submits it for review. The store images are attached right away. It needs the
+repository variables `CHROME_PUBLISHER_ID` and `CHROME_EXTENSION_ID` (a job input cannot read an environment's) and the secrets
 `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` and `GOOGLE_REFRESH_TOKEN`. The
 Web Store listing itself is edited by hand in the dashboard.
 
