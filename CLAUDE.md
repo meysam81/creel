@@ -46,8 +46,9 @@ Chromium: `direnv allow` once on NixOS (`flake.nix` provides it), elsewhere
   `CONSENT_VERSION` whenever the notice's meaning changes.
 - `@playwright/test` and the nixpkgs commit in `flake.nix` carry the same Playwright
   version: bump them together. Renovate is off for both.
-- Releases never publish: `publish.yml` is run by hand. e2e hosts are granted in
-  a throwaway copy of `dist/` only.
+- A release reaches the Chrome Web Store only after a reviewer approves the
+  `chrome-web-store` environment (shared workflow `meysam81/extension-publish`).
+  e2e hosts are granted in a throwaway copy of `dist/` only.
 - The worker is the only writer; popup and offscreen only read.
 - Page wrappers never change what the page sees: return the page's own
   Response, swallow every capture error.
