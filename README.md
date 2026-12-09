@@ -1,8 +1,48 @@
-# Creel
+<p align="center">
+  <img src="icons/icon-128.png" alt="" width="96" height="96">
+</p>
 
-Record a site's JSON API responses while you browse, then download them as one
-ZIP. Creel is a Chrome extension (Manifest V3). What it records stays in your
-browser until you download or clear it: see [Privacy](#privacy).
+<h1 align="center">Creel</h1>
+
+<p align="center">
+  <strong>Record the JSON API responses a site makes while you browse, and download them as one ZIP: real data for fixtures, mocks and reverse-engineering, with no proxy and no devtools export.</strong>
+</p>
+
+<p align="center">
+  <a href="https://github.com/meysam81/creel/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/meysam81/creel/ci.yml?branch=main&label=CI&logo=githubactions&logoColor=white&style=flat-square"></a>
+  <a href="https://github.com/meysam81/creel/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/meysam81/creel?label=release&logo=github&style=flat-square"></a>
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/github/license/meysam81/creel?style=flat-square"></a>
+  <a href="https://developer.mend.io/github/meysam81/creel"><img alt="Renovate" src="https://img.shields.io/badge/renovate-enabled-1f8b4c?logo=renovatebot&logoColor=white&style=flat-square"></a>
+  <br>
+  <a href="https://chromewebstore.google.com/detail/jngfalgkjpgejpdhoimhkckkpofkjehm"><img alt="Chrome Web Store version" src="https://img.shields.io/chrome-web-store/v/jngfalgkjpgejpdhoimhkckkpofkjehm?label=chrome%20web%20store&logo=googlechrome&logoColor=white&style=flat-square"></a>
+  <a href="https://developer.chrome.com/docs/extensions/develop/migrate/what-is-mv3"><img alt="Manifest V3" src="https://img.shields.io/badge/manifest-v3-4285F4?logo=googlechrome&logoColor=white&style=flat-square"></a>
+  <a href="#privacy"><img alt="Data stays in your browser" src="https://img.shields.io/badge/data-stays%20in%20your%20browser-2ea44f?style=flat-square"></a>
+</p>
+
+To mock an API or work out how a site talks to its backend, you usually need a proxy, or a pile of
+copy-pasted responses from the devtools Network tab. Creel is a Chrome extension that does it while
+you click around: press Record on a site, browse as usual, and press Download ZIP. You get one
+`.json` file per response, plus an index of the request behind each one.
+
+```text
+shop.example.com-2026-12-09-1000/
+  products.json
+  cart.json
+  products-2.json
+  _requests.json
+```
+
+That is the shape of a real ZIP, built by Creel's own ZIP code from three sample requests. The
+files are named after the last part of each URL.
+
+## Install
+
+[**Add Creel from the Chrome Web Store**](https://chromewebstore.google.com/detail/jngfalgkjpgejpdhoimhkckkpofkjehm),
+open the site you want to record and click the Creel icon. It needs Chrome 123 or newer.
+
+Prefer not to use the store? Each [release](https://github.com/meysam81/creel/releases/latest)
+has a `creel.zip`: unpack it, open `chrome://extensions`, turn on Developer mode and choose
+**Load unpacked**.
 
 ## Use it
 
@@ -15,22 +55,26 @@ browser until you download or clear it: see [Privacy](#privacy).
    the captured responses.
 4. Press **Stop** to pause. **Record** on the same site carries on with the same
    session.
-5. Press **Download ZIP** whenever you like. **Clear** deletes the session.
+5. Press **Download ZIP** whenever you like. **Clear** (available while stopped) deletes the
+   session.
 
-The ZIP holds one folder: a `.json` file per response, named after the last
-part of its URL (repeats become `name-2.json`, `name-3.json`, ...), and
-`_requests.json`, which lists the URL, method, request body, status and page
-behind each file.
+Creel holds one site at a time: to record another site, download or clear the first one.
+
+The ZIP holds one folder, named after the site and the time. In it is a `.json` file per
+response, named after the last part of its URL (repeats become `name-2.json`, `name-3.json`, ...),
+and `_requests.json`, which lists the URL, method, request body, status, page and time behind each
+file.
 
 ## What gets captured
 
 `fetch` and `XMLHttpRequest` responses in the recorded site's pages (the top
 frame of each tab, not embedded frames), when the request goes to the same site
-and the body is a JSON object or array. Same site means the same registrable
-domain under the [public suffix list](https://publicsuffix.org/), so
-`api.example.co.uk` matches `shop.example.co.uk` but not `other.co.uk`, and
-`a.github.io` does not match `b.github.io`. Request bodies are kept when they are
-text. Responses larger than 32 MB are counted as skipped.
+and the body is a JSON object or array. Same site means the same registrable domain under the
+[public suffix list](https://publicsuffix.org/), so `api.example.co.uk` matches
+`shop.example.co.uk` but not `other.co.uk`, and `a.github.io` does not match `b.github.io`. Request bodies are kept when they are
+text; form data, files and streams are not. Responses larger than 32 million characters (about
+32 MB) are counted as skipped. Nothing else is recorded: images, video, audio, fonts, PDFs and archives are
+never read, and other sites' requests, WebSockets and iframes are left out.
 
 ## Privacy
 
@@ -79,29 +123,16 @@ not sold, and no person at Creel reads it, because it never leaves your device.
 <https://github.com/meysam81/creel/issues> or write to
 contact@developer-friendly.blog.
 
-## Releases
+## Contributing and security
 
-`.github/workflows/ci.yml` checks every PR and push (lint, types, unit tests,
-build, Playwright e2e, PR title) and ends in one **required checks** status.
-release-please opens the release PR. Each release then goes through the shared
-[`meysam81/extension-publish`](https://github.com/meysam81/extension-publish)
-workflow: once a reviewer approves the `chrome-web-store` environment, it
-attaches `creel.zip` to the release, uploads it to the Chrome Web Store and
-submits it for review. The store images are attached right away. It needs the
-repository variables `CHROME_PUBLISHER_ID` and `CHROME_EXTENSION_ID` (a job input cannot read an environment's) and the secrets
-`GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` and `GOOGLE_REFRESH_TOKEN`. The
-Web Store listing itself is edited by hand in the dashboard.
-
-## Build from source
-
-```sh
-bun install
-just dist
-```
-
-Then open `chrome://extensions`, turn on Developer mode, and **Load unpacked**
-the `dist/` folder.
+Bug reports and fixes are welcome: [CONTRIBUTING.md](CONTRIBUTING.md) covers building from source.
+Please report vulnerabilities privately, as [SECURITY.md](SECURITY.md) describes.
 
 ## License
 
-[Apache-2.0](LICENSE)
+[Apache-2.0](LICENSE).
+
+---
+
+If Creel saved you a proxy setup, a [star](https://github.com/meysam81/creel) helps other people
+find it.
