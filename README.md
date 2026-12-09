@@ -123,12 +123,6 @@ not sold, and no person at Creel reads it, because it never leaves your device.
 <https://github.com/meysam81/creel/issues> or write to
 contact@developer-friendly.blog.
 
-## Sponsors
-
-[![GitHub Sponsors](https://img.shields.io/badge/GitHub-Sponsors-ea4aaa?logo=github)](https://github.com/sponsors/meysam81)
-[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/meysam)
-[![Patreon](https://img.shields.io/badge/Patreon-support-F96854?logo=patreon&logoColor=white)](https://patreon.com/meysam81)
-
 ## Contributing and security
 
 Bug reports and fixes are welcome: [CONTRIBUTING.md](CONTRIBUTING.md) covers building from source.
