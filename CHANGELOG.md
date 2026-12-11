@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.2.1](https://github.com/meysam81/creel/compare/creel-v0.2.0...creel-v0.2.1) (2026-12-11)
+
+
+### Features
+
+* **popup:** a sponsor link in the footer ([#13](https://github.com/meysam81/creel/issues/13)) ([be589dc](https://github.com/meysam81/creel/commit/be589dcbf72be0639ce2858de8aeeb1d19593183))
+
+
+### Chores
+
+* prepare release 0.2.1 ([38ea0c4](https://github.com/meysam81/creel/commit/38ea0c4b9681384bf7e536f8feb5cfacd93dfac4))
+
+
+### Documentation
+
+* lead the README with the reason to use Creel, add CONTRIBUTING and SECURITY ([#11](https://github.com/meysam81/creel/issues/11)) ([dfb2645](https://github.com/meysam81/creel/commit/dfb26452e88cb43bda933d334135e35ed9e9fb91))
+
 ## [0.2.0](https://github.com/meysam81/creel/compare/creel-v0.1.0...creel-v0.2.0) (2026-12-08)
 
 
