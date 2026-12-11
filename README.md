@@ -135,4 +135,4 @@ Please report vulnerabilities privately, as [SECURITY.md](SECURITY.md) describes
 ---
 
 If Creel saved you a proxy setup, a [star](https://github.com/meysam81/creel) helps other people
-find it.
+find it. If you want to back the work, you can [sponsor it](https://github.com/sponsors/meysam81).

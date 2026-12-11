@@ -177,6 +177,10 @@ body {
   cursor: pointer;
 }
 
+.link + .link {
+  margin-left: var(--space-3);
+}
+
 [hidden] {
   display: none !important;
 }
