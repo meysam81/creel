@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.2](https://github.com/meysam81/creel/compare/creel-v0.2.1...creel-v0.2.2) (2026-12-14)
+
+
+### Build & Dependencies
+
+* **store:** write a 512px logo and a 1200x630 share image with the store images ([#14](https://github.com/meysam81/creel/issues/14)) ([70523b3](https://github.com/meysam81/creel/commit/70523b3853b7d2d81488a516b46ea1384e2282da))
+
 ## [0.2.1](https://github.com/meysam81/creel/compare/creel-v0.2.0...creel-v0.2.1) (2026-12-11)
 
 
