@@ -1,6 +1,6 @@
 /**
  * Store images from the real UI: `bun run store` writes 1280x800 screenshots and the
- * 440x280 and 1400x560 tiles. Use example.com, example.net and example.org in every shot,
+ * 440x280 and 1400x560 tiles, the 512px logo and the 1200x630 share image. Use example.com, example.net and example.org in every shot,
  * so no real company appears. Every UI shot is placed 1:1 at 1x: resampling it would blur
  * the text.
  */
@@ -24,6 +24,12 @@ const CONFIG = {
   frame: { width: 360, height: 400 },
   tile: { headline: "Record API responses" },
   marquee: { headline: "Record a site's JSON API responses" },
+  /** Share image copy: the README's own claims. Light, the popup's default under a light system theme. */
+  og: {
+    headline: "Record a site's JSON API responses",
+    body: "Browse as usual, then download one ZIP.<br>No proxy, no devtools export.",
+    note: "A Chrome extension. Your data stays in your browser.",
+  },
 };
 
 const SITE = "https://www.example.com/";
@@ -194,6 +200,33 @@ test("store images", async ({ context, openPopup }) => {
     "04-download.png",
   );
   await popup.close();
+
+  // The store logo: the extension's own SVG at 512px, on a transparent canvas.
+  await canvas.setViewportSize({ width: 512, height: 512 });
+  await canvas.setContent(
+    `<!doctype html><body style="margin:0;background:transparent"><img style="display:block" width="512" height="512" src="data:image/svg+xml;base64,${(await readFile(path.join(import.meta.dirname, "../icons/icon.svg"))).toString("base64")}" alt="">`,
+  );
+  await canvas.screenshot({
+    path: path.join(OUT, "logo-512.png"),
+    omitBackground: true,
+  });
+
+  // The share image: text only, in the popup's own colours and font stack.
+  await canvas.setViewportSize({ width: 1200, height: 630 });
+  await canvas.setContent(`<!doctype html><html><head><style>
+    * { box-sizing: border-box; }
+    body { margin: 0; width: 1200px; height: 630px; padding: 72px 80px; display: flex; flex-direction: column;
+      justify-content: space-between; ${FONT} background: #ffffff; color: #18181b; }
+    .brand { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; color: ${colors.from}; }
+    h1 { margin: 0 0 24px; max-width: 980px; font-size: 80px; line-height: 1.05; letter-spacing: -0.03em; }
+    p { margin: 0; font-size: 30px; line-height: 1.4; color: #52525b; }
+    .note { font-size: 26px; color: #71717a; }
+  </style></head><body>
+    <div class="brand">${CONFIG.name}</div>
+    <div><h1>${CONFIG.og.headline}</h1><p>${CONFIG.og.body}</p></div>
+    <div class="note">${CONFIG.og.note}</div>
+  </body></html>`);
+  await canvas.screenshot({ path: path.join(OUT, "og.png") });
 
   const mark = await markUri();
   await tile(
