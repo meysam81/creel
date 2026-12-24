@@ -1,13 +1,13 @@
 {
   "dependencies": {
-    "@remotion/cli": "4.0.534",
-    "react": "19.3.0",
-    "react-dom": "19.3.0",
-    "remotion": "4.0.534"
+    "@remotion/cli": "4.0.548",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.548"
   },
   "description": "Creel store promo video: Remotion around the extension's real UI",
   "devDependencies": {
-    "@types/react": "19.3.0",
+    "@types/react": "19.3.3",
     "typescript": "6.0.3"
   },
   "name": "creel-promo-video",
